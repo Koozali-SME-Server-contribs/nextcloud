@@ -1,4 +1,4 @@
-NAME := nextcloud-src
+NAME := nextcloud
 SPECFILE = $(firstword $(wildcard *.spec))
 
 define find-makefile-common
