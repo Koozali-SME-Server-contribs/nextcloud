@@ -1,5 +1,5 @@
 %define version 29.0.16
-%define release 1
+%define release 2
 
 %define apache_serverroot /usr/share
 %define apache_confdir /etc/httpd/conf.d
@@ -123,6 +123,9 @@ cp %{SOURCE1} %{buildroot}/etc/httpd/conf.d
 
 
 %changelog
+* Thu Jul 09 2026 Brian Read <brianr@koozali.org> 29.0.16-2.sme
+- Arrange that all tar.bz2 fies are held in lfs  [SME: 13650]
+
 * Thu Sep 18 2025 Jean-Philippe Pialasse <jpp@koozali.org> 29.0.16-1.sme
 - SME11 update to release 29.0.16
 
