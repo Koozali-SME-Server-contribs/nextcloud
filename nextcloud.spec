@@ -1,5 +1,5 @@
-%define version 29.0.16
-%define release 2
+%define version 35.0.4
+%define release 1
 
 %define apache_serverroot /usr/share
 %define apache_confdir /etc/httpd/conf.d
@@ -28,21 +28,17 @@ BuildRequires: httpd
 
 Requires: httpd
 # Required php packages
-Requires: php83
-Requires: php83-php-fpm
-Requires: php83-php-gd
-Requires: php83-php-pdo
-Requires: php83-php-mbstring
-Requires: php83-php-pecl-zip
-Requires: php83-php-imagick
+Requires: php83 php83-php-fpm php83-php-gd php83-php-pdo php83-php-mbstring php83-php-pecl-zip php83-php-imagick
+Requires: php86 php86-php-fpm php86-php-gd php86-php-pdo php86-php-mbstring php86-php-pecl-zip php86-php-imagick
 # Recommended php packages
-Requires: php83-php-intl
-Requires: php83-php-mcrypt
+Requires: php83-php-intl php83-php-mcrypt
+Requires: php86-php-intl php86-php-mcrypt
 # Required php packages for specific apps
 Requires: php83-php-ldap
+Requires: php86-php-ldap
 # Required php packages for MariaDB
 Requires: php83-php-mysqlnd 
-#rh-php71-php-pdo_mysql
+Requires: php86-php-mysqlnd
 
 
 %description
@@ -73,13 +69,11 @@ rm -rf %{buildroot}
 mkdir -p %{buildroot}/%{nc_data_dir}
 mkdir -p %{buildroot}/usr/share/nextcloud-src
 tar xf %{SOURCE0} -C %{buildroot}/usr/share/nextcloud-src --strip-components 1
-#mv %{buildroot}/usr/share/nextcloud %{buildroot}/usr/share/nextcloud-src
 
 mkdir -p %{buildroot}/%{nc_dir}
 mkdir -p %{buildroot}/%{nc_dir}/etc
 mkdir -p %{buildroot}/%{nc_data_dir}
 mkdir -p %{buildroot}/%{nc_config_dir}
-# mkdir -p %{buildroot}/%{nc_dir}/assets
 mkdir -p %{buildroot}/%{nc_dir}/updater
 
 mkdir -p %{buildroot}/etc/httpd/conf.d
@@ -91,14 +85,11 @@ cp %{SOURCE1} %{buildroot}/etc/httpd/conf.d
 %dir %attr(0775,root,%{nc_group}) %{nc_dir}
 %attr(0755,%{nc_user},%{nc_group}) %{nc_dir}/occ
 %attr(0750,%{nc_user},%{nc_group}) %{nc_dir}/apps
-# %attr(0750,%{nc_user},%{nc_group}) %{nc_dir}/assets
 %attr(0750,%{nc_user},%{nc_group}) %{nc_dir}/updater
 %attr(0775,%{nc_user},%{nc_group}) %{nc_data_dir}
 %attr(0775,%{nc_user},%{nc_group}) %{nc_config_dir}
 %attr(0755,%{nc_user},%{nc_group}) %{nc_dir}/lib
-#%attr(0755,%{nc_user},%{nc_group}) %{nc_dir}/ocm-provider
 %attr(0755,%{nc_user},%{nc_group}) %{nc_dir}/core
-#%attr(0755,%{nc_user},%{nc_group}) %{nc_dir}/settings
 %attr(0755,%{nc_user},%{nc_group}) %{nc_dir}/3rdparty
 %attr(0755,%{nc_user},%{nc_group}) %{nc_dir}/resources
 %attr(0755,%{nc_user},%{nc_group}) %{nc_dir}/themes
@@ -120,9 +111,13 @@ cp %{SOURCE1} %{buildroot}/etc/httpd/conf.d
 %config(noreplace) %attr(0644,root,root) /etc/httpd/conf.d/nextcloud.conf
 
 %defattr(0644,%{nc_user},%{nc_group},0755)
-
+%attr(0755,%{nc_user},%{nc_group}) %{nc_dir}/LICENSES
+%attr(0644,%{nc_user},%{nc_group}) %{nc_dir}/REUSE.toml
 
 %changelog
+* Tue Dec 15 2026 Jean-Philippe Pialasse <jpp@koozali.org> 35.0.4-1.sme
+- SME 11 update to release 35.0.4
+
 * Thu Jul 09 2026 Brian Read <brianr@koozali.org> 29.0.16-2.sme
 - Arrange that all tar.bz2 fies are held in lfs  [SME: 13650]
 
